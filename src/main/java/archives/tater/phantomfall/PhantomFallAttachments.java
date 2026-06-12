@@ -4,6 +4,8 @@ import net.fabricmc.fabric.api.attachment.v1.AttachmentRegistry;
 import net.fabricmc.fabric.api.attachment.v1.AttachmentSyncPredicate;
 import net.fabricmc.fabric.api.attachment.v1.AttachmentTarget;
 import net.fabricmc.fabric.api.attachment.v1.AttachmentType;
+
+import com.mojang.serialization.Codec;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.server.level.ServerLevel;
@@ -11,13 +13,13 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.util.ProblemReporter;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntitySpawnReason;
-import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.EntityTypes;
 import net.minecraft.world.entity.monster.Phantom;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.storage.TagValueInput;
 import net.minecraft.world.level.storage.TagValueOutput;
 import net.minecraft.world.phys.Vec3;
-import com.mojang.serialization.Codec;
+
 import org.jetbrains.annotations.Nullable;
 
 public class PhantomFallAttachments {
@@ -46,7 +48,7 @@ public class PhantomFallAttachments {
     }
 
     private static @Nullable Phantom createPhantom(CompoundTag data, Level world) {
-        var phantom = EntityType.PHANTOM.create(world, EntitySpawnReason.NATURAL);
+        var phantom = EntityTypes.PHANTOM.create(world, EntitySpawnReason.NATURAL);
         if (phantom == null) return null;
         try (var logging = new ProblemReporter.ScopedCollector(phantom.problemPath(), PhantomFall.LOGGER)) {
             phantom.load(TagValueInput.create(logging, world.registryAccess(), data));

@@ -1,7 +1,7 @@
 package archives.tater.phantomfall;
 
-import archives.tater.phantomfall.render.PhantomBodyRenderLayer;
 import archives.tater.phantomfall.render.PhantomBodyModel;
+import archives.tater.phantomfall.render.PhantomBodyRenderLayer;
 import archives.tater.phantomfall.render.state.PhantomBodyRenderState;
 
 import net.fabricmc.api.ClientModInitializer;
@@ -22,7 +22,7 @@ import net.minecraft.client.model.player.PlayerModel;
 import net.minecraft.client.particle.SpellParticle;
 import net.minecraft.client.renderer.entity.RenderLayerParent;
 import net.minecraft.client.renderer.entity.state.AvatarRenderState;
-import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.EntityTypes;
 
 import org.jetbrains.annotations.Nullable;
 
@@ -66,7 +66,7 @@ public class PhantomFallClient implements ClientModInitializer {
         ParticleProviderRegistry.getInstance().register(PhantomFall.INSOMNIA_OMEN_PARTICLE, SpellParticle.Provider::new);
 
 		LivingEntityRenderLayerRegistrationCallback.EVENT.register((entityType, entityRenderer, registrationHelper, context) -> {
-			if (entityType == EntityType.PLAYER)
+			if (entityType == EntityTypes.PLAYER)
                 registrationHelper.register(new PhantomBodyRenderLayer((RenderLayerParent<AvatarRenderState, PlayerModel>) entityRenderer, context.getModelSet()));
 		});
 		LivingEntityFeatureRenderEvents.ALLOW_CAPE_RENDER.register(player ->

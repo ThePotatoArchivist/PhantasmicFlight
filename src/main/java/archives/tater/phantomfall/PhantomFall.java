@@ -26,10 +26,7 @@ import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.effect.MobEffectCategory;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
-import net.minecraft.world.entity.EntitySpawnReason;
-import net.minecraft.world.entity.EntityType;
-import net.minecraft.world.entity.EquipmentSlot;
-import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.*;
 import net.minecraft.world.entity.monster.Phantom;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.NaturalSpawner;
@@ -187,8 +184,8 @@ public class PhantomFall implements ModInitializer {
 
 			for (var size : distributeSizes(min(spawnedPhantoms + 1, CONFIG.server.maxSpawnScore), random)) {
 				var blockPos = entity.blockPosition().above(20 + random.nextInt(15)).east(-10 + random.nextInt(21)).south(-10 + random.nextInt(21));
-				if (!NaturalSpawner.isValidEmptySpawnBlock(world, blockPos, world.getBlockState(blockPos), world.getFluidState(blockPos), EntityType.PHANTOM)) continue;
-				var phantom = EntityType.PHANTOM.create(world, EntitySpawnReason.NATURAL);
+				if (!NaturalSpawner.isValidEmptySpawnBlock(world, blockPos, world.getBlockState(blockPos), world.getFluidState(blockPos), EntityTypes.PHANTOM)) continue;
+				var phantom = EntityTypes.PHANTOM.create(world, EntitySpawnReason.NATURAL);
 				if (phantom == null) continue;
 				phantom.snapTo(blockPos, 0.0F, 0.0F);
 				phantom.finalizeSpawn(serverWorld, serverWorld.getCurrentDifficultyAt(entity.blockPosition()), EntitySpawnReason.NATURAL, null);
