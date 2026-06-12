@@ -18,8 +18,9 @@ import static java.lang.Math.max;
 
 @Mixin(Phantom.class)
 public abstract class PhantomMixin extends Mob {
-	protected PhantomMixin(EntityType<? extends Mob> entityType, Level world) {
-		super(entityType, world);
+
+	protected PhantomMixin(EntityType<? extends Mob> type, Level level) {
+		super(type, level);
 	}
 
 	@Shadow public abstract int getPhantomSize();

@@ -8,7 +8,6 @@ import net.fabricmc.fabric.api.attachment.v1.AttachmentType;
 import com.mojang.serialization.Codec;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.codec.ByteBufCodecs;
-import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.util.ProblemReporter;
 import net.minecraft.world.entity.Entity;
@@ -47,20 +46,20 @@ public class PhantomFallAttachments {
         }
     }
 
-    private static @Nullable Phantom createPhantom(CompoundTag data, Level world) {
-        var phantom = EntityTypes.PHANTOM.create(world, EntitySpawnReason.NATURAL);
+    private static @Nullable Phantom createPhantom(CompoundTag data, Level level) {
+        var phantom = EntityTypes.PHANTOM.create(level, EntitySpawnReason.NATURAL);
         if (phantom == null) return null;
         try (var logging = new ProblemReporter.ScopedCollector(phantom.problemPath(), PhantomFall.LOGGER)) {
-            phantom.load(TagValueInput.create(logging, world.registryAccess(), data));
+            phantom.load(TagValueInput.create(logging, level.registryAccess(), data));
         }
         return phantom;
     }
 
-    public static @Nullable Phantom getPhantom(AttachmentTarget target, Level world) {
+    public static @Nullable Phantom getPhantom(AttachmentTarget target, Level level) {
         var phantomData = target.getAttached(PHANTOM_DATA);
         if (phantomData == null) return null;
         if (target.hasAttached(CACHED_PHANTOM)) return target.getAttached(CACHED_PHANTOM);
-        var phantom = createPhantom(phantomData, world);
+        var phantom = createPhantom(phantomData, level);
         target.setAttached(CACHED_PHANTOM, phantom);
         return phantom;
     }
@@ -84,14 +83,17 @@ public class PhantomFallAttachments {
         }
 
         var phantomData = player.getAttached(PHANTOM_DATA);
-        if (!(player.level() instanceof ServerLevel serverWorld) || phantomData == null || (player.isAlive() && player.isFallFlying() && PhantomFall.canWearPhantom(player))) return;
+        if (phantomData == null || (player.isAlive() && player.isFallFlying() && PhantomFall.canWearPhantom(player))) return;
+
         player.removeAttached(PHANTOM_DATA);
-        var phantom = createPhantom(phantomData, serverWorld);
+        var level = player.level();
+        var phantom = createPhantom(phantomData, level);
         if (phantom == null) return;
+
         phantom.setPos(player.position());
         phantom.setDeltaMovement(Vec3.ZERO);
-        serverWorld.addFreshEntity(phantom);
-        phantom.hurtServer(serverWorld, player.damageSources().playerAttack(player), Float.MAX_VALUE);
+        level.addFreshEntity(phantom);
+        phantom.hurtServer(level, player.damageSources().playerAttack(player), Float.MAX_VALUE);
     }
 
     public static void register() {

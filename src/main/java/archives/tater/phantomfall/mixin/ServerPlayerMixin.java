@@ -17,8 +17,8 @@ import net.minecraft.world.level.Level;
 @Mixin(ServerPlayer.class)
 public abstract class ServerPlayerMixin extends Player {
 
-    public ServerPlayerMixin(Level world, GameProfile profile) {
-        super(world, profile);
+    public ServerPlayerMixin(Level level, GameProfile gameProfile) {
+        super(level, gameProfile);
     }
 
     @ModifyExpressionValue(

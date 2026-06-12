@@ -15,8 +15,9 @@ import net.minecraft.world.level.Level;
 
 @Mixin(Player.class)
 public abstract class PlayerMixin extends LivingEntity {
-    protected PlayerMixin(EntityType<? extends LivingEntity> entityType, Level world) {
-        super(entityType, world);
+
+    protected PlayerMixin(EntityType<? extends LivingEntity> type, Level level) {
+        super(type, level);
     }
 
     @ModifyReturnValue(
