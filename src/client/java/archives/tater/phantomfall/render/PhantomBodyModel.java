@@ -1,7 +1,7 @@
 package archives.tater.phantomfall.render;
 
-import archives.tater.phantomfall.mixin.client.ModelPartDataAccessor;
-import archives.tater.phantomfall.mixin.client.TextureModelDataAccessor;
+import archives.tater.phantomfall.mixin.client.PartDefinitionAccessor;
+import archives.tater.phantomfall.mixin.client.LayerDefinitionAccessor;
 import archives.tater.phantomfall.render.state.PhantomBodyRenderState;
 import net.minecraft.client.model.Model;
 import net.minecraft.client.model.geom.ModelPart;
@@ -31,7 +31,7 @@ public class PhantomBodyModel extends Model<PhantomBodyRenderState> {
 
     public static LayerDefinition getTexturedModelData() {
         var data = PhantomModel.createBodyLayer();
-        ((ModelPartDataAccessor) ((TextureModelDataAccessor) data).getMesh().getRoot().getChild(PartNames.BODY)).phantomfall$getChildren().remove(PartNames.HEAD);
+        ((PartDefinitionAccessor) ((LayerDefinitionAccessor) data).getMesh().getRoot().getChild(PartNames.BODY)).phantomfall$getChildren().remove(PartNames.HEAD);
         return data;
     }
 

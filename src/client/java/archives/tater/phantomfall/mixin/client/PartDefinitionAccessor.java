@@ -7,7 +7,7 @@ import java.util.Map;
 import net.minecraft.client.model.geom.builders.PartDefinition;
 
 @Mixin(PartDefinition.class)
-public interface ModelPartDataAccessor {
+public interface PartDefinitionAccessor {
     @Accessor("children")
     Map<String, PartDefinition> phantomfall$getChildren();
 }

@@ -15,9 +15,9 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
 
 @Mixin(ServerPlayer.class)
-public abstract class ServerPlayerEntityMixin extends Player {
+public abstract class ServerPlayerMixin extends Player {
 
-    public ServerPlayerEntityMixin(Level world, GameProfile profile) {
+    public ServerPlayerMixin(Level world, GameProfile profile) {
         super(world, profile);
     }
 

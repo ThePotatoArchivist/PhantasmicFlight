@@ -8,11 +8,10 @@
     "FireworkRocketItemMixin",
     "GameRulesMixin",
     "MobEntityMixin",
-    "PhantomEntityMixin",
-    "PlayerEntityMixin",
+    "PhantomMixin",
     "PlayerMixin",
     "ProjectileUtilMixin",
-    "ServerPlayerEntityMixin"
+    "ServerPlayerMixin"
   ],
   "injectors": {
     "defaultRequire": 1

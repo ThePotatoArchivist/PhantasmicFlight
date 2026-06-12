@@ -19,7 +19,7 @@ public abstract class EntityMixin {
             at = @At(value = "INVOKE", target = "Lnet/minecraft/world/entity/Entity$MoveFunction;accept(Lnet/minecraft/world/entity/Entity;DDD)V"),
             index = 2
     )
-    protected double updatePassengerPosition(double y, @Local(argsOnly = true) Entity passenger) {
+    protected double updatePassengerPosition(double y, @Local(argsOnly = true, name = "passenger") Entity passenger) {
         if (!((Object) this instanceof Phantom)) return y;
         return getY() - passenger.getBbHeight();
     }

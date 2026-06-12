@@ -3,12 +3,12 @@
   "package": "archives.tater.phantomfall.mixin.client",
   "compatibilityLevel": "JAVA_25",
   "client": [
-    "ClientPlayNetworkHandlerMixin",
-    "LivingEntityRendererMixin",
-    "MinecraftClientMixin",
-    "ModelPartDataAccessor",
-    "PlayerEntityRendererMixin",
-    "TextureModelDataAccessor"
+    "ClientPacketListenerMixin",
+    "HumanoidMobRendererMixin",
+    "MinecraftMixin",
+    "PartDefinitionAccessor",
+    "AvatarRendererMixin",
+    "LayerDefinitionAccessor"
   ],
   "injectors": {
     "defaultRequire": 1
