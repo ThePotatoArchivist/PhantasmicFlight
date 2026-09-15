@@ -8,13 +8,13 @@ import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 
 import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.level.block.BedBlock;
+import net.minecraft.world.level.block.AbstractBedBlock;
 
-@Mixin(BedBlock.class)
+@Mixin(AbstractBedBlock.class)
 public class BedBlockMixin {
     @ModifyExpressionValue(
             method = "useWithoutItem",
-            at = @At(value = "INVOKE", target = "Lnet/minecraft/world/attribute/BedRule;explodes()Z")
+            at = @At(value = "INVOKE", target = "Lnet/minecraft/world/attribute/BedRule;destroyOnUse()Z")
     )
     private boolean allowInsomniaOmen(boolean original, @Local(argsOnly = true, name = "player") Player player) {
         return original && !PhantomFall.hasInsomniaOrOmen(player);

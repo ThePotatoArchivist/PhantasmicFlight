@@ -60,8 +60,8 @@ public class PhantomBodyRenderLayer extends RenderLayer<AvatarRenderState, Playe
         matrices.pushPose();
         matrices.translate(0, 0, 2 / 16.0); // Pivot point
 
-        matrices.mulPose(Axis.XP.rotationDegrees(-90));
-        matrices.mulPose(Axis.XP.rotation(pitch));
+        matrices.rotate(Axis.XP.rotationDegrees(-90));
+        matrices.rotate(Axis.XP.rotation(pitch));
 
         matrices.translate(0, 0, -1 / 16.0); // Scaling center
 
@@ -70,7 +70,7 @@ public class PhantomBodyRenderLayer extends RenderLayer<AvatarRenderState, Playe
 
         matrices.translate(1 / 32.0, -1 / 16.0, 8 / 16.0); // Model center
 
-        queue.submitModel(model, phantomState, matrices, model.renderType(TEXTURE), light, OverlayTexture.NO_OVERLAY, 0, null);
+        queue.submitModel(model, phantomState, matrices, model.renderType(TEXTURE), light, OverlayTexture.NO_OVERLAY, state.outlineColor);
 
         matrices.popPose();
     }
