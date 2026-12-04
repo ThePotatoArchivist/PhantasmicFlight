@@ -1,0 +1,78 @@
+package archives.tater.phantasmicflight.render;
+
+import archives.tater.phantasmicflight.PhantasmicFlightAttachments;
+import archives.tater.phantasmicflight.PhantasmicFlightClient;
+import archives.tater.phantasmicflight.render.state.PhantomBodyRenderState;
+import com.mojang.blaze3d.vertex.PoseStack;
+import com.mojang.math.Axis;
+import net.minecraft.client.model.geom.EntityModelSet;
+import net.minecraft.client.model.geom.PartNames;
+import net.minecraft.client.model.player.PlayerModel;
+import net.minecraft.client.renderer.SubmitNodeCollector;
+import net.minecraft.client.renderer.entity.RenderLayerParent;
+import net.minecraft.client.renderer.entity.layers.RenderLayer;
+import net.minecraft.client.renderer.entity.state.AvatarRenderState;
+import net.minecraft.client.renderer.texture.OverlayTexture;
+import net.minecraft.resources.Identifier;
+import net.minecraft.world.entity.Avatar;
+
+public class PhantomBodyRenderLayer extends RenderLayer<AvatarRenderState, PlayerModel> {
+    private final PhantomBodyModel model;
+
+    private static final Identifier TEXTURE = Identifier.withDefaultNamespace("textures/entity/phantom/phantom.png");
+
+    public PhantomBodyRenderLayer(RenderLayerParent<AvatarRenderState, PlayerModel> context, EntityModelSet loader) {
+        super(context);
+        model = new PhantomBodyModel(loader.bakeLayer(PhantasmicFlightClient.PHANTOM_BODY_LAYER));
+        model.root().getChild(PartNames.BODY).xRot = 0;
+    }
+
+    public static void updateState(Avatar player, AvatarRenderState state) {
+        var phantom = PhantasmicFlightAttachments.getPhantom(player);
+
+        if (phantom == null) return;
+
+        var phantomState = new PhantomBodyRenderState();
+
+        var velocityNormY = player.getDeltaMovement().normalize().y;
+        var value = velocityNormY > 0 ? 0f : Math.pow(-velocityNormY, 1.5);
+
+        var pitch = (float) (value * (Math.PI / 18) + value * Math.PI / 12);
+        var yaw = (float) (value * (-Math.PI / 4) + value * Math.PI / 12);
+
+        var lastState = player.getAttachedOrCreate(PhantasmicFlightClient.PHANTOM_BODY_LAST, PhantomBodyRenderState::new);
+
+        phantomState.pitch = lastState.pitch = lastState.pitch + (pitch - lastState.pitch) * 0.1f;
+        phantomState.yaw = lastState.yaw = lastState.yaw + (yaw - lastState.yaw) * 0.1f;
+        phantomState.size = phantom.getPhantomSize();
+
+        state.setData(PhantasmicFlightClient.PHANTOM_BODY, phantomState);
+    }
+
+    @Override
+    public void submit(PoseStack matrices, SubmitNodeCollector queue, int light, AvatarRenderState state, float limbAngle, float limbDistance) {
+        var phantomState = state.getData(PhantasmicFlightClient.PHANTOM_BODY);
+        if (phantomState == null) return;
+        var pitch = phantomState.pitch;
+        var yaw = phantomState.yaw;
+        var size = phantomState.size;
+
+        matrices.pushPose();
+        matrices.translate(0, 0, 2 / 16.0); // Pivot point
+
+        matrices.rotate(Axis.XP.rotationDegrees(-90));
+        matrices.rotate(Axis.XP.rotation(pitch));
+
+        matrices.translate(0, 0, -1 / 16.0); // Scaling center
+
+        var scale = 1f + 0.15f * size;
+        matrices.scale(scale, scale, scale);
+
+        matrices.translate(1 / 32.0, -1 / 16.0, 8 / 16.0); // Model center
+
+        queue.submitModel(model, phantomState, matrices, model.renderType(TEXTURE), light, OverlayTexture.NO_OVERLAY, state.outlineColor);
+
+        matrices.popPose();
+    }
+
+}

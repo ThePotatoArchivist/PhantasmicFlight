@@ -1,0 +1,16 @@
+{
+  "required": true,
+  "package": "archives.tater.phantasmicflight.mixin.client",
+  "compatibilityLevel": "JAVA_25",
+  "client": [
+    "ClientPacketListenerMixin",
+    "HumanoidMobRendererMixin",
+    "MinecraftMixin",
+    "PartDefinitionAccessor",
+    "AvatarRendererMixin",
+    "LayerDefinitionAccessor"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

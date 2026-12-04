@@ -1,6 +1,6 @@
 {
 	"schemaVersion": 1,
-	"id": "phantomfall",
+	"id": "phantasmicflight",
 	"version": "${version}",
 	"name": "Phantasmic Flight",
 	"description": "Rework phantoms as an early game flight method",
@@ -9,23 +9,23 @@
 	],
 	"contact": {
 		"homepage": "https://modrinth.com/mod/phantasmic-flight",
-		"sources": "https://github.com/ThePotatoArchivist/PhantomFall"
+		"sources": "https://github.com/ThePotatoArchivist/PhantasmicFlight"
 	},
 	"license": "LGPL-3.0-or-later",
-	"icon": "assets/phantomfall/icon.png",
+	"icon": "assets/phantasmicflight/icon.png",
 	"environment": "*",
 	"entrypoints": {
 		"main": [
-			"archives.tater.phantomfall.PhantomFall"
+			"archives.tater.phantasmicflight.PhantasmicFlight"
 		],
 		"client": [
-			"archives.tater.phantomfall.PhantomFallClient"
+			"archives.tater.phantasmicflight.PhantasmicFlightClient"
 		]
 	},
 	"mixins": [
-		"phantomfall.mixins.json",
+		"phantasmicflight.mixins.json",
 		{
-			"config": "phantomfall.client.mixins.json",
+			"config": "phantasmicflight.client.mixins.json",
 			"environment": "client"
 		}
 	],
